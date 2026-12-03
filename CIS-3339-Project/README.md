@@ -13,6 +13,25 @@ This package extends the supplied Vue 3 / Express / MongoDB template. It preserv
 - Supported local desktop: Windows, macOS, Linux with MongoDB-compatible OS/CPU. Earlier package verification was on Linux / Node 24. An AI-assisted check of the downloaded main-branch copy on macOS / Node 24.14.1 on October 30, 2026 passed setup, all 17 tests, the production build, production startup, both demo logins, and client/event/service API reads. Windows and a complete browser CRUD walkthrough were not tested in this review.
 - Ports 3000 (backend) and 5173 (frontend) must be free.
 
+## Sprint 3: run with MongoDB Atlas
+
+The Sprint 3 configuration uses a remote Atlas database and runs the frontend and backend on your own computer. Actual credentials are kept in `backend/.env` and submitted privately through Canvas.
+
+1. Download the full project before running it. On macOS with iCloud Documents, select **Keep Downloaded** on this project folder; cloud-only dependency files can stall startup.
+2. Run `npm run setup` from this folder if dependencies are not installed.
+3. Put the dedicated Atlas connection in `backend/.env` as `MONGO_URL`. Include `/cis3339` before the query parameters. URL-encode special characters in the database password. Keep the application seed accounts separate from the Atlas database account.
+4. In Atlas, allow the public IP of the network running your backend. Each teammate and grader who runs the backend needs a network permitted by the current Atlas IP access policy and the privately supplied environment files. A browser URL on localhost is accessible only on the computer running it.
+5. Keep `CORS_ORIGIN=http://localhost:5173` in the backend and `VITE_ROOT_API=http://localhost:3000` in the frontend. Open the app with **localhost**, not 127.0.0.1.
+6. Run `npm run db:init` once to add missing sample data and the admin/admin and user/user accounts. Existing records and passwords are preserved.
+7. Run `npm start` from this project folder to launch both applications. Alternatively run `npm start` in backend and `npm run dev` in frontend in separate terminals.
+8. Open `http://localhost:3000/health`; expect `{"status":"ok","db":"connected"}`. Open `http://localhost:5173` and sign in.
+
+For a local production-bundle check against Atlas, stop both existing servers and run `npm run start:production` from this folder. This builds and serves the frontend and starts the Atlas-backed API. It is not a public website deployment.
+
+**Do not use `npm run demo` or `npm run demo:production` to demonstrate Atlas.** Those commands intentionally replace MONGO_URL with a local database. If Atlas cannot be reached from one network, check its IP access entry and network restrictions; the successful setup used an allowed network. Recheck access when switching Wi-Fi/hotspot.
+
+See `SPRINT3_VERIFICATION.md` for actual checks and outstanding submission tasks.
+
 ## Fast local production demo
 
 In this folder (the folder containing this README and root package.json):
@@ -113,7 +132,7 @@ This runs backend and frontend suites. Backend tests launch an isolated temporar
 
 ## Static hosting and production setup
 
-The local production setup above is the hosting environment actually exercised. No public cloud URL is included or claimed.
+The frontend and API run locally; the Sprint 3 setup connects the API to remote MongoDB Atlas. No public frontend or API URL is included or claimed. Earlier production-bundle checks used local MongoDB; current Atlas browser checks are recorded in SPRINT3_VERIFICATION.md.
 
 For later remote hosting:
 1. Deploy Express using node app.js and a dedicated MongoDB URL accessible to that server.
